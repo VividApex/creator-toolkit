@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Creator Toolkit — by Vivid Apex</title>
+<style>
+  :root{--bg:#14101f;--card:#211a33;--accent:#8b5cf6;--accent2:#ec4899;--text:#f5f2ff;--muted:#b8aed6;--line:#3a2f57}
+  *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:linear-gradient(160deg,var(--bg),#1e1233);color:var(--text)}
+  header{padding:40px 20px 10px;text-align:center}
+  h1{margin:0;font-size:2.2rem;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{color:var(--muted);margin-top:8px}
+  main{max-width:920px;margin:0 auto;padding:20px;display:grid;gap:20px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+  h2{margin:0 0 14px;font-size:1.2rem}
+  label{display:block;color:var(--muted);font-size:.9rem;margin:12px 0 6px}
+  input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#171126;color:var(--text);font-size:1rem}
+  button{margin-top:16px;padding:12px 20px;border:0;border-radius:10px;background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;font-weight:700;cursor:pointer}
+  button.copy{background:#2e2450;margin:6px 0 0;padding:8px 14px;font-size:.85rem}
+  .out{white-space:pre-wrap;background:#171126;border:1px solid var(--line);border-radius:10px;padding:14px;margin-top:14px;line-height:1.55;display:none}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.grid{grid-template-columns:1fr}}
+  .check{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+  .check input{width:auto} footer{text-align:center;color:var(--muted);padding:24px;font-size:.9rem}
+</style>
+</head>
+<body>
+<header>
+  <h1>Creator Toolkit</h1>
+  <p class="sub">Titles, hooks, captions, hashtags & engagement math for creators — built by Vivid Apex</p>
+</header>
+<main>
+  <section class="card">
+    <h2>🎬 Title, Hook & Caption Generator</h2>
+    <div class="grid">
+      <div><label>Niche</label>
+        <select id="niche" onchange="updateExample()">
+          <option value="recap">Movie Recap</option>
+          <option value="editing">Content Creation / Video Editing</option>
+          <option value="gaming">Gaming / Roblox</option>
+          <option value="skincare">Skincare / Beauty</option>
+          <option value="fitness">Fitness / Health</option>
+          <option value="finance">Finance / Business</option>
+          <option value="tech">Tech Reviews / Tutorials</option>
+          <option value="cooking">Cooking / Food</option>
+          <option value="travel">Travel</option>
+          <option value="education">Education / Study</option>
+          <option value="comedy">Comedy / Entertainment</option>
+          <option value="truecrime">True Crime / Stories</option>
+          <option value="music">Music</option>
+          <option value="sports">Sports</option>
+          <option value="diy">DIY / Home</option>
+          <option value="general">General / Other</option>
+        </select></div>
+      <div><label>Topic / what happens in the video</label>
+        <input id="topic" value="The Beast (2026) ending explained" placeholder="e.g. The Beast (2026) ending explained"></div>
+    </div>
+    <button onclick="generate()">Generate package</button>
+    <div class="out" id="genOut"></div>
+    <button class="copy" id="copyGen" style="display:none" onclick="copyText('genOut')">Copy package</button>
+  </section>
+
+  <section class="card">
+    <h2>📈 Engagement Rate Calculator</h2>
+    <p style="color:var(--muted);margin:0">Works for TikTok, Instagram, YouTube, X — any platform. See how well a post actually performed.</p>
+    <div class="grid">
+      <div><label>Views / reach</label><input id="views" type="number" value="10000"></div>
+      <div><label>Likes</label><input id="likes" type="number" value="650"></div>
+      <div><label>Comments</label><input id="comments" type="number" value="48"></div>
+      <div><label>Shares + saves</label><input id="shares" type="number" value="92"></div>
+    </div>
+    <button onclick="calcEngagement()">Calculate engagement</button>
+    <div class="out" id="calcOut"></div>
+  </section>
+
+  <section class="card">
+    <h2>#️⃣ Hashtag Finder</h2>
+    <p style="color:var(--muted);margin:0">Paste your post title and a short description. Get 5–10 hashtags matched to your niche and keywords.</p>
+    <label>Post title</label>
+    <input id="hashTitle" placeholder="e.g. Beginner skincare routine in 3 steps">
+    <label>Short description</label>
+    <textarea id="hashDesc" rows="3" placeholder="e.g. Simple morning routine with cleanser, moisturizer and sunscreen for dry sensitive skin"></textarea>
+    <label>Niche</label>
+    <select id="hashNiche"></select>
+    <button onclick="findHashtags()">Find hashtags</button>
+    <div class="out" id="hashOut"></div>
+    <button class="copy" id="copyHash" style="display:none" onclick="copyText('hashOut')">Copy hashtags</button>
+  </section>
+
+  <section class="card">
+    <h2>💡 Content Idea Generator</h2>
+    <p style="color:var(--muted);margin:0">Pick a niche, get a week of video ideas. Hit shuffle for a fresh set.</p>
+    <div class="grid">
+      <div><label>Niche</label><select id="ideaNiche"></select></div>
+      <div><label>Plan</label>
+        <select id="ideaPlan">
+          <option value="week">7-day content plan</option>
+          <option value="ten">10 ideas at once</option>
+          <option value="series">Series ideas (parts 1–5)</option>
+        </select></div>
+    </div>
+    <button onclick="generateIdeas()">Generate ideas</button>
+    <button class="copy" onclick="generateIdeas(true)">Shuffle</button>
+    <div class="out" id="ideaOut"></div>
+    <button class="copy" id="copyIdeas" style="display:none" onclick="copyText('ideaOut')">Copy ideas</button>
+  </section>
+</main>
+<footer>Creator Toolkit v1.0 — HTML, CSS & vanilla JavaScript. No frameworks, no tracking.</footer>
+<script>
+const templates={
+ gaming:{titles:t=>[`I Survived ${t}... Barely 😱`,`${t} Is Scarier Than You Think`,`Don't Play ${t} Alone at Night`],
+  hooks:t=>[`Nobody warned me about ${t}...`,`I thought ${t} was easy. I was wrong.`,`Watch till the end of ${t} 👀`],
+  tags:t=>`${t.toLowerCase()}, roblox horror, roblox gameplay, scary roblox, roblox game`},
+ skincare:{titles:t=>[`${t}: Simple Routine for Beginners`,`Stop Overcomplicating ${t}`,`${t} in 3 Steps ✨`],
+  hooks:t=>[`New to ${t}? Start here.`,`You're probably doing ${t} wrong...`,`3 steps. That's the whole ${t} routine.`],
+  tags:t=>`${t.toLowerCase()}, skincare for beginners, skincare routine, simple skincare`},
+ recap:{titles:t=>[`They Tried to Stop Him... | ${t}`,`He Was Hunted by Everyone | ${t}`,`The Ending of ${t} Explained`],
+  hooks:t=>[`He had one chance to escape...`,`Nobody believed him until it was too late.`,`This ${t} twist changes everything.`],
+  tags:t=>`${t.toLowerCase()}, movie recap, film recap, movie explained, recap`},
+ editing:{titles:t=>[`${t} That Keeps Viewers Watching`,`Editors: Stop Doing ${t} Wrong`,`3 ${t} Moves for Retention`],
+  hooks:t=>[`Viewers leave because it's slow, not long.`,`This ${t} trick saves your watch time.`,`Your first 30 seconds decide everything.`],
+  tags:t=>`${t.toLowerCase()}, video editing, capcut tips, youtube editor, retention editing`},
+ fitness:{titles:t=>[`${t} for Beginners (No Equipment)`,`I Tried ${t} for 7 Days`,`Stop Doing ${t} Wrong`],
+  hooks:t=>[`You don't need a gym for ${t}.`,`Day 1 of ${t} humbled me.`,`This ${t} mistake kills your progress.`],
+  tags:t=>`${t.toLowerCase()}, fitness for beginners, home workout, healthy habits`},
+ finance:{titles:t=>[`${t} Explained Simply`,`How ${t} Actually Works`,`${t} Mistakes Beginners Make`],
+  hooks:t=>[`Nobody teaches you ${t} in school.`,`${t} is simpler than you think.`,`This ${t} mistake costs people money.`],
+  tags:t=>`${t.toLowerCase()}, personal finance, money tips, business basics`},
+ tech:{titles:t=>[`${t} Review: Honest Truth`,`Is ${t} Worth It in 2026?`,`${t} Tips Nobody Tells You`],
+  hooks:t=>[`I tested ${t} so you don't have to.`,`${t} surprised me, honestly.`,`Before you buy ${t}, watch this.`],
+  tags:t=>`${t.toLowerCase()}, tech review, gadgets, tutorial`},
+ cooking:{titles:t=>[`Easy ${t} Anyone Can Make`,`${t} in 15 Minutes`,`The Secret to Perfect ${t}`],
+  hooks:t=>[`This ${t} takes 15 minutes.`,`You've been making ${t} wrong.`,`Save this ${t} recipe for later.`],
+  tags:t=>`${t.toLowerCase()}, easy recipe, cooking at home, foodie`},
+ travel:{titles:t=>[`48 Hours in ${t}`,`${t} on a Budget`,`Things Nobody Tells You About ${t}`],
+  hooks:t=>[`${t} was not what I expected.`,`Here's how much ${t} really costs.`,`Don't visit ${t} without knowing this.`],
+  tags:t=>`${t.toLowerCase()}, travel guide, budget travel, travel vlog`},
+ education:{titles:t=>[`${t} Explained in 5 Minutes`,`How to Learn ${t} Fast`,`${t} for Absolute Beginners`],
+  hooks:t=>[`${t} finally makes sense.`,`Learn ${t} the simple way.`,`Your teacher skipped this part of ${t}.`],
+  tags:t=>`${t.toLowerCase()}, learn online, study tips, education`},
+ comedy:{titles:t=>[`POV: ${t} 😂`,`When ${t} Goes Wrong`,`${t} But Make It Funny`],
+  hooks:t=>[`Wait for it... 😂`,`This ${t} moment broke me.`,`Tag someone like this.`],
+  tags:t=>`${t.toLowerCase()}, funny, comedy, relatable`},
+ truecrime:{titles:t=>[`The ${t} Case Nobody Solved`,`What Really Happened in ${t}?`,`${t}: The Full Story`],
+  hooks:t=>[`This ${t} case still has no answers.`,`The last clue changed everything.`,`Nobody expected this ending.`],
+  tags:t=>`${t.toLowerCase()}, true crime, mystery, storytime`},
+ music:{titles:t=>[`${t} — Official Visualizer`,`I Made ${t} in One Night`,`${t} (Behind the Song)`],
+  hooks:t=>[`This ${t} melody won't leave my head.`,`Turn your sound on for ${t}.`,`The story behind ${t}...`],
+  tags:t=>`${t.toLowerCase()}, new music, song, artist`},
+ sports:{titles:t=>[`${t} Highlights You Missed`,`The ${t} Moment Everyone's Talking About`,`${t}: Full Breakdown`],
+  hooks:t=>[`You won't believe this ${t} play.`,`This ${t} moment changed the game.`,`Watch till the last second.`],
+  tags:t=>`${t.toLowerCase()}, sports highlights, breakdown, fans`},
+ diy:{titles:t=>[`DIY ${t} on a Budget`,`I Built ${t} Myself`,`${t} Makeover: Before & After`],
+  hooks:t=>[`This ${t} cost less than you think.`,`Watch this ${t} transformation.`,`You can build ${t} this weekend.`],
+  tags:t=>`${t.toLowerCase()}, diy project, home improvement, makeover`},
+ general:{titles:t=>[`${t}: Everything You Need to Know`,`I Tried ${t} So You Don't Have To`,`The Truth About ${t}`],
+  hooks:t=>[`Nobody talks about ${t} like this.`,`Watch till the end for ${t}.`,`Save this ${t} video for later.`],
+  tags:t=>`${t.toLowerCase()}, viral, creator, content`}
+};
+function generate(){
+  const niche=document.getElementById('niche').value;
+  const topic=document.getElementById('topic').value.trim()||'My Video';
+  const t=templates[niche];
+  const out=`TITLE OPTIONS:\n• ${t.titles(topic).join('\n• ')}\n\nHOOK (first 3 seconds):\n${t.hooks(topic)[0]}\n\nCAPTION:\n${t.hooks(topic)[1]} Full video on my channel — link in bio.\n\nTAGS:\n${t.tags(topic)}\n\nPINNED COMMENT:\nWhat should I do next? Drop your ideas below 👇`;
+  const el=document.getElementById('genOut');el.textContent=out;el.style.display='block';
+  document.getElementById('copyGen').style.display='inline-block';
+}
+function calcEngagement(){
+  const views=Math.max(1,+document.getElementById('views').value),
+        likes=+document.getElementById('likes').value||0,
+        comments=+document.getElementById('comments').value||0,
+        shares=+document.getElementById('shares').value||0;
+  const total=likes+comments+shares, rate=total/views*100;
+  const verdict=rate>=10?'Excellent 🔥 well above average':rate>=5?'Great — strong engagement':rate>=2?'Good — around average':rate>=1?'Okay — room to improve the hook':'Low — try a stronger hook and pinned question';
+  const el=document.getElementById('calcOut');
+  el.textContent=`Engagement rate: ${rate.toFixed(2)}%\n(${total.toLocaleString()} engagements from ${views.toLocaleString()} views)\nVerdict: ${verdict}\nTip: shares + saves (${shares.toLocaleString()}) matter most for recommendations — make content people send to a friend.`;
+  el.style.display='block';
+}
+const nicheTags={
+ recap:['#MovieRecap','#FilmRecap','#MovieExplained','#Recap','#MustWatch'],
+ editing:['#VideoEditing','#ContentCreator','#CapCut','#CreatorTips','#EditingTips'],
+ gaming:['#Gaming','#Roblox','#Gameplay','#Gamer','#RobloxHorror'],
+ skincare:['#Skincare','#SkincareRoutine','#SkincareForBeginners','#GlowUp','#SelfCare'],
+ fitness:['#Fitness','#HomeWorkout','#HealthyHabits','#WorkoutMotivation','#FitLife'],
+ finance:['#PersonalFinance','#MoneyTips','#Business','#Investing','#FinanceTips'],
+ tech:['#TechReview','#Gadgets','#TechTips','#Tutorial','#Innovation'],
+ cooking:['#EasyRecipe','#CookingAtHome','#Foodie','#RecipeOfTheDay','#HomeCooking'],
+ travel:['#TravelGuide','#BudgetTravel','#TravelVlog','#Wanderlust','#TravelTips'],
+ education:['#LearnOnline','#StudyTips','#Education','#StudyMotivation','#LearnSomethingNew'],
+ comedy:['#Funny','#Comedy','#Relatable','#Humor','#Viral'],
+ truecrime:['#TrueCrime','#Mystery','#Storytime','#CrimeStory','#Unsolved'],
+ music:['#NewMusic','#Song','#Artist','#MusicLovers','#NowPlaying'],
+ sports:['#Sports','#Highlights','#GameDay','#SportsFans','#Breakdown'],
+ diy:['#DIY','#HomeImprovement','#Makeover','#DIYProject','#Handmade'],
+ general:['#Creator','#ContentCreator','#Viral','#Trending','#FYP']
+};
+const defaultTopics={
+ recap:'The Beast (2026) ending explained',editing:'CapCut captions that keep viewers watching',
+ gaming:'scary Roblox horror game',skincare:'beginner skincare routine for dry skin',
+ fitness:'10 minute morning stretching',finance:'how to start saving money',
+ tech:'budget phone review',cooking:'15 minute creamy pasta',
+ travel:'48 hours in Lagos on a budget',education:'learn Python for beginners',
+ comedy:'POV your mom finds your report card',truecrime:'the case nobody solved',
+ music:'my new song behind the scenes',sports:'last minute winning goal',
+ diy:'small room makeover on a budget',general:'my morning routine'
+};
+function updateExample(){
+  const n=document.getElementById('niche').value;
+  const topic=defaultTopics[n]||defaultTopics.general;
+  const input=document.getElementById('topic');
+  input.value=topic;                 // default topic text changes with the niche
+  input.placeholder='e.g. '+topic;    // grey hint matches too
+  document.getElementById('hashNiche').value=n;
+  document.getElementById('ideaNiche').value=n;
+}
+const stopWords=new Set('the a an and or of to in for with on my your you i is are how what why this that it at by from as be can will just'.split(' '));
+function findHashtags(){
+  const title=document.getElementById('hashTitle').value.trim();
+  const desc=document.getElementById('hashDesc').value.trim();
+  const niche=document.getElementById('hashNiche').value;
+  const words=(title+' '+desc).toLowerCase().replace(/[^a-z0-9 ]/g,' ').split(/\s+/)
+    .filter(w=>w.length>2&&!stopWords.has(w));
+  const freq={};words.forEach(w=>freq[w]=(freq[w]||0)+1);
+  const keywords=Object.keys(freq).sort((a,b)=>freq[b]-freq[a]).slice(0,4)
+    .map(w=>'#'+w.charAt(0).toUpperCase()+w.slice(1));
+  const combo=words.slice(0,2).length===2?'#'+words.slice(0,2).map(w=>w.charAt(0).toUpperCase()+w.slice(1)).join(''):null;
+  const tags=[...new Set([...(combo?[combo]:[]),...keywords,...(nicheTags[niche]||nicheTags.general),'#FYP','#Viral'])].slice(0,10);
+  const el=document.getElementById('hashOut');
+  el.textContent=tags.join(' ')+'\n\nTip: use 5–10 hashtags. Mix niche tags (who it is for) with keyword tags (what it is about).';
+  el.style.display='block';
+  document.getElementById('copyHash').style.display='inline-block';
+}
+document.getElementById('hashNiche').innerHTML=document.getElementById('niche').innerHTML;
+document.getElementById('ideaNiche').innerHTML=document.getElementById('niche').innerHTML;
+updateExample();
+function copyText(id){navigator.clipboard.writeText(document.getElementById(id).textContent);}
+const ideaSubjects={
+ recap:['an underrated thriller','a movie with a shocking ending','a revenge story','a survival film','a plot-twist classic'],
+ editing:['CapCut captions','hook editing','retention cuts','sound design','thumbnail design'],
+ gaming:['a scary Roblox game','a new game update','a speedrun challenge','playing with friends','a hidden secret in the game'],
+ skincare:['a beginner routine','sunscreen mistakes','dry skin care','budget products','routine order'],
+ fitness:['morning stretching','home workouts','healthy habits','posture fixes','7-day challenges'],
+ finance:['saving money','side hustles','budgeting','investing basics','money mistakes'],
+ tech:['budget gadgets','phone tips','apps nobody knows','desk setup','AI tools'],
+ cooking:['15-minute meals','budget recipes','breakfast ideas','one-pot dinners','kitchen hacks'],
+ travel:['budget trips','hidden places','travel mistakes','packing tips','city guides'],
+ education:['study techniques','learning a language','exam prep','note-taking','focus habits'],
+ comedy:['relatable moments','POV skits','expectation vs reality','family humor','school life'],
+ truecrime:['an unsolved case','a missing person story','a famous heist','cold cases','mystery disappearances'],
+ music:['songwriting','beat making','covers','music production','live performance'],
+ sports:['match highlights','player breakdowns','training drills','fan reactions','record moments'],
+ diy:['room makeovers','budget builds','upcycling','organization hacks','before-and-after projects'],
+ general:['morning routines','life hacks','challenges','day in my life','things I wish I knew']
+};
+const ideaFormats=[
+ s=>`Beginner guide: ${s} explained simply`,
+ s=>`5 mistakes people make with ${s}`,
+ s=>`I tried ${s} for 7 days — honest results`,
+ s=>`${s} on a budget: what actually works`,
+ s=>`Myth vs fact: ${s}`,
+ s=>`POV / storytime: my experience with ${s}`,
+ s=>`Answering your questions about ${s}`,
+ s=>`${s} tier list: best to worst`,
+ s=>`Before vs after: ${s} transformation`,
+ s=>`Things nobody tells you about ${s}`,
+ s=>`Rating ${s} until I find the best one`,
+ s=>`A day in my life: ${s} edition`
+];
+function shuffleArr(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function generateIdeas(shuffle){
+  const niche=document.getElementById('ideaNiche').value;
+  const plan=document.getElementById('ideaPlan').value;
+  const subjects=ideaSubjects[niche]||ideaSubjects.general;
+  let formats=shuffle?shuffleArr(ideaFormats):ideaFormats;
+  let lines=[];
+  if(plan==='week'){
+    const days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+    lines=days.map((d,i)=>`${d}: ${formats[i%formats.length](subjects[i%subjects.length])}`);
+  }else if(plan==='ten'){
+    lines=Array.from({length:10},(_,i)=>`${i+1}. ${formats[i%formats.length](subjects[i%subjects.length])}`);
+  }else{
+    const subj=subjects[Math.floor(Math.random()*subjects.length)];
+    lines=[1,2,3,4,5].map(n=>`Part ${n}: ${subj} — ${['the basics','common mistakes','going deeper','advanced tips','final results + Q&A'][n-1]}`);
+  }
+  const el=document.getElementById('ideaOut');
+  el.textContent=lines.join('\n');
+  el.style.display='block';
+  document.getElementById('copyIdeas').style.display='inline-block';
+}
+
+</script>
+</body>
+</html>
